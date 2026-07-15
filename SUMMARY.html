@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LLM Speedrun Final Summary</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
+        h1, h2 { color: #111; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .metric-box { background: #f4f6f8; border-left: 4px solid #0066cc; padding: 15px; margin: 20px 0; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <h1>LLM 2,000 Step Speedrun Summary</h1>
+    
+    <div class="metric-box">
+        <strong>Final Best Metric:</strong> 1.9878 Bits Per Byte (BPB)<br>
+        <strong>Final Parameter Count:</strong> 1,644,768 parameters (Hard cap: 2,000,000)<br>
+        <strong>Total Training Steps:</strong> 2,000 steps (Hard cap: 2,000)
+    </div>
+
+    <h2>Architecture & Optimization Strategy</h2>
+    <p>Our final system overhauled the baseline across three core domains:</p>
+    <ul>
+        <li><strong>Tokenization:</strong> Replaced the default vocabulary with a custom Character + Byte-Fallback tokenizer trained directly on the corpus, compressing multi-byte Hindi tokens into single units to maximize context length[cite: 1].</li>
+        <li><strong>Architecture:</strong> Expanded depth to 6 layers utilizing Weight Tying to save parameters, coupled with SwiGLU activations and computationally efficient RMSNorm layers.</li>
+        <li><strong>Optimization:</strong> Implemented AdamW coupled with a 5% linear warmup and Cosine Annealing learning rate schedule alongside global gradient norm clipping.</li>
+    </ul>
+
+    <h2>Experimentation History</h2>
+    <table>
+        <tr>
+            <th>Run</th>
+            <th>Description</th>
+            <th>Train Loss</th>
+            <th>Dev BPB</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Baseline Model Configuration</td>
+            <td>1.7315</td>
+            <td>2.3718</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>AdamW + Cosine Schedule + Clip</td>
+            <td>1.4107</td>
+            <td>N/A</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>6-Layer Deep SwiGLU / RMSNorm Structure</td>
+            <td>1.3287</td>
+            <td>1.9918</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Custom Tokenizer + Scaled Embedding (Final)</td>
+            <td>1.6840</td>
+            <td>1.9878</td>
+        </tr>
+    </table>
+
+    <h2>Human vs. Machine Allocation</h2>
+    <p><strong>Machine Done:</strong> Code compilation, rapid text processing/token counters, mathematical standard deviation scaling, and execution of backpropagation iterations.</p>
+    <p><strong>Human Done:</strong> Structural identification of the Hindi tokenization structural flaw, architectural balance budgeting to stay beneath the 2,000,000 parameter limit, and setting the strategy for warmup/decay configurations[cite: 1].</p>
+</body>
+</html>
